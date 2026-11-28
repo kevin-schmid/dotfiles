@@ -9,7 +9,14 @@
   system.stateVersion = "25.05";
 
   boot.loader.systemd-boot.enable = true;
+  boot.loader.systemd-boot.graceful = true;
   boot.loader.efi.canTouchEfiVariables = true;
+  boot.kernel.sysctl."vm.max_map_count" = 2147483642;
+  boot.kernelParams = [
+    "amd_pstate=active"
+    "amdgpu.ppfeaturemask=0xffffffff"
+  ];
+  zramSwap.enable = true;
 
   networking.hostName = "nixos";
   networking.networkmanager.enable = true;
@@ -49,12 +56,16 @@
       "networkmanager"
       "wheel"
     ];
+    packages = with pkgs; [
+      flatpak
+      p7zip
+    ];
   };
 
-  hardware.graphics.enable = true;
   hardware.amdgpu.initrd.enable = true;
 
   security.rtkit.enable = true;
+  security.pki.installCACerts = true;
   services.pipewire = {
     enable = true;
     alsa.enable = true;
@@ -64,10 +75,26 @@
   environment.systemPackages = with pkgs; [
     grim
     wl-clipboard
+    mangohud
+    protonup-qt
   ];
 
   programs.sway.enable = true;
-
+  programs.steam = {
+    enable = true;
+    gamescopeSession.enable = true;
+    extraCompatPackages = [ pkgs.proton-ge-bin ];
+  };
+  programs.gamemode.enable = true;
+  programs.gamescope = {
+    enable = true;
+    capSysNice = true;
+  };
+  services.lact.enable = true;
+  services.scx = {
+    enable = true;
+    scheduler = "scx_lavd";
+  };
   services.greetd = {
     enable = true;
     settings.default_session = {

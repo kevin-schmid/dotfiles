@@ -1,7 +1,7 @@
 { pkgs, ... }:
 
 let
-  rebuild = if pkgs.stdenv.isDarwin then "darwin-rebuild" else "nixos-rebuild";
+  rebuild = if pkgs.stdenv.hostPlatform.isDarwin then "darwin-rebuild" else "nixos-rebuild";
 in
 {
   home.shell.enableBashIntegration = true;
