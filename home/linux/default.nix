@@ -10,6 +10,8 @@
     ghostty
     gcc
     pavucontrol
+    thunar
+    mistral-vibe
   ];
 
   services.mako = {

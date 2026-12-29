@@ -90,6 +90,7 @@
     enable = true;
     capSysNice = true;
   };
+  services.fwupd.enable = true;
   services.lact.enable = true;
   services.scx = {
     enable = true;
