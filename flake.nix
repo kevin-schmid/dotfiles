@@ -30,7 +30,7 @@
       formatter = nixpkgs.lib.genAttrs [
         "aarch64-darwin"
         "x86_64-linux"
-      ] (system: nixpkgs.legacyPackages.${system}.nixfmt);
+      ] (system: nixpkgs.legacyPackages.${system}.nixfmt-tree);
 
       darwinConfigurations."MAC-HF3F9FNP25" = nix-darwin.lib.darwinSystem {
         specialArgs = { inherit self; };

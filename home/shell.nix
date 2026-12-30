@@ -2,6 +2,9 @@
 
 let
   rebuild = if pkgs.stdenv.hostPlatform.isDarwin then "darwin-rebuild" else "nixos-rebuild";
+  flake = "~/.config/nix";
+  # nixfmt-tree locates the tree root from the current directory.
+  switch = "(cd ${flake} && nix fmt) && sudo ${rebuild} switch --flake ${flake}";
 in
 {
   home.shell.enableBashIntegration = true;
@@ -11,7 +14,8 @@ in
     v = "nvim";
     g = "git";
     k = "kubectl";
-    nix-rebuild = "sudo ${rebuild} switch --flake ~/.config/nix";
+    nix-rebuild = switch;
+    nix-update = "nix flake update --flake ${flake} && ${switch}";
   };
 
   programs.bash = {
