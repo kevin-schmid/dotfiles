@@ -28,6 +28,7 @@
     casks = [
       "chatgpt"
       "equinox"
+      "firefox"
       "ghostty"
       "google-chrome"
       "linearmouse"
@@ -88,7 +89,7 @@
       autohide-delay = 0.01;
       autohide-time-modifier = 0.1;
       persistent-apps = [
-        "/Users/kevin.schmid/Applications/Home Manager Apps/Firefox.app"
+        "/Applications/Firefox.app"
         "/Applications/Ghostty.app"
       ];
       show-recents = false;

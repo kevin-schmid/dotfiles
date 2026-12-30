@@ -2,8 +2,7 @@
 
 {
   # Out of store: lazy.nvim writes lazy-lock.json back into the repo.
-  xdg.configFile.nvim.source =
-    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.config/nix/home/nvim/config";
+  xdg.configFile.nvim.source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.config/nix/home/nvim/config";
 
   home.packages = with pkgs; [
     bash-language-server
