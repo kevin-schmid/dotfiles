@@ -92,9 +92,12 @@
   };
   services.fwupd.enable = true;
   services.lact.enable = true;
-  services.scx = {
+  services.scx-loader = {
     enable = true;
-    scheduler = "scx_lavd";
+    config = {
+      default_sched = "scx_lavd";
+      default_mode = "Auto";
+    };
   };
   services.greetd = {
     enable = true;

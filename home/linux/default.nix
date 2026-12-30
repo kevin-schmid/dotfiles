@@ -35,20 +35,6 @@
   programs.firefox = {
     configPath = ".mozilla/firefox";
     languagePacks = [ "en-US" ];
-    policies = {
-      AppAutoUpdate = false;
-      BackgroundAppUpdate = false;
-      DisableFirefoxStudies = true;
-      DisableFirefoxScreenshots = true;
-      DisableMasterPasswordCreation = true;
-      DisableSetDesktopBackground = true;
-      DisablePocket = true;
-      DisableTelemetry = true;
-      DisableFormHistory = true;
-      DisablePasswordReveal = true;
-      DontCheckDefaultBrowser = true;
-      OfferToSaveLogins = false;
-    };
     profiles.default.search = {
       force = true;
       default = "ecosia";

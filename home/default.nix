@@ -39,7 +39,23 @@
     package = pkgs.jdk21_headless;
   };
   programs.go.enable = true;
-  programs.firefox.enable = true;
+  programs.firefox = {
+    enable = true;
+    policies = {
+      AppAutoUpdate = false;
+      BackgroundAppUpdate = false;
+      DisableFirefoxStudies = true;
+      DisableFirefoxScreenshots = true;
+      DisableMasterPasswordCreation = true;
+      DisableSetDesktopBackground = true;
+      DisablePocket = true;
+      DisableTelemetry = true;
+      DisableFormHistory = true;
+      DisablePasswordReveal = true;
+      DontCheckDefaultBrowser = true;
+      OfferToSaveLogins = false;
+    };
+  };
 
   programs.git = {
     enable = true;
