@@ -45,8 +45,8 @@
       bind-key -n M-j if-shell -F '#{pane_at_bottom}' 'run-shell true'  'select-pane -D'
       bind-key -n M-k if-shell -F '#{pane_at_top}'    'run-shell true'  'select-pane -U'
 
-      # A pane spanning the full width/height has no neighbour in that
-      # direction, so re-arrange the window layout instead of swapping.
+      # A full-width pane has no horizontal neighbour, so re-arrange the
+      # window layout instead of swapping.
       bind-key -n M-H if -F '#{pane_at_left}' {
         if -F '#{pane_at_right}' {
           select-layout even-horizontal
@@ -65,19 +65,19 @@
         swap-pane -d -t '{right-of}'
       }
 
+      # A full-height pane has no vertical neighbour, so dock it below/above
+      # the neighbouring column instead.
       bind-key -n M-J if -F '#{pane_at_bottom}' {
-        if -F '#{pane_at_top}' {
-          select-layout even-vertical
-          if -F '#{pane_at_bottom}' 'run-shell true' 'swap-pane -d -t "{down-of}"'
+        if -F '#{&&:#{pane_at_top},#{!=:#{window_panes},1}}' {
+          if -F '#{pane_at_left}' 'join-pane -v -t "{right-of}"' 'join-pane -v -t "{left-of}"'
         }
       } {
         swap-pane -d -t '{down-of}'
       }
 
       bind-key -n M-K if -F '#{pane_at_top}' {
-        if -F '#{pane_at_bottom}' {
-          select-layout even-vertical
-          if -F '#{pane_at_top}' 'run-shell true' 'swap-pane -d -t "{up-of}"'
+        if -F '#{&&:#{pane_at_bottom},#{!=:#{window_panes},1}}' {
+          if -F '#{pane_at_left}' 'join-pane -v -b -t "{right-of}"' 'join-pane -v -b -t "{left-of}"'
         }
       } {
         swap-pane -d -t '{up-of}'

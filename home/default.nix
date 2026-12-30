@@ -17,20 +17,21 @@
       azure-cli.extensions.aks-preview
       azure-cli.extensions.quota
     ])
-    opentofu
+    argocd
+    bruno
+    cosign
+    devenv
+    gitsign
+    kargo
     kubectl
     kubelogin-oidc
     kubernetes-helm
-    argocd
-    nodejs_24
     maven
-    syft
+    nodejs_24
+    opentofu
     oras
     skopeo
-    cosign
-    gitsign
-    devenv
-    bruno
+    syft
   ];
 
   programs.java = {
@@ -47,6 +48,7 @@
       user.name = "Kevin Schmid";
       user.email = "schmid.kevin.manuel@gmail.com";
       init.defaultBranch = "main";
+      push.autoSetupRemote = true;
     };
   };
 

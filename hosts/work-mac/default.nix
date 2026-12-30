@@ -24,15 +24,12 @@
     global.brewfile = true;
     brews = [
       "dive"
-      "opencode"
     ];
     casks = [
+      "chatgpt"
       "equinox"
-      "dbeaver-community"
-      "discord"
       "ghostty"
       "google-chrome"
-      "intellij-idea-ce"
       "linearmouse"
       "spotify"
       "windows-app"
