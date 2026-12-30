@@ -87,6 +87,10 @@
       autohide = true;
       autohide-delay = 0.01;
       autohide-time-modifier = 0.1;
+      persistent-apps = [
+        "/Users/kevin.schmid/Applications/Home Manager Apps/Firefox.app"
+        "/Applications/Ghostty.app"
+      ];
       show-recents = false;
       tilesize = 48;
     };
