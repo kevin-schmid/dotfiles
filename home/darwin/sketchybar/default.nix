@@ -11,7 +11,7 @@
       PLUGIN_DIR="${./plugins}"
 
       # topmost=on: otherwise the auto-hidden macOS menu bar slides over the bar and eats clicks.
-      sketchybar --bar position=top height=40 blur_radius=30 color=0xFF000000 topmost=on
+      sketchybar --bar position=top height=40 blur_radius=30 color=0xFF000000 
       sketchybar --default \
         padding_left=5 \
         padding_right=5 \

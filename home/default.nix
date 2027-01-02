@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, pi, ... }:
 
 {
   imports = [
@@ -17,6 +17,7 @@
       azure-cli.extensions.aks-preview
       azure-cli.extensions.quota
     ])
+    pi.packages.${pkgs.system}.default
     argocd
     bruno
     cosign

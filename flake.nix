@@ -7,6 +7,7 @@
     nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
     home-manager.url = "github:nix-community/home-manager/release-26.11";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
+    pi.url = "github:earendil-works/pi/stable";
   };
 
   outputs =
@@ -15,6 +16,7 @@
       nixpkgs,
       nix-darwin,
       home-manager,
+      pi,
     }:
     let
       homeManager = user: platformModule: {
@@ -24,6 +26,7 @@
           ./home
           platformModule
         ];
+        home-manager.extraSpecialArgs = { inherit pi; };
       };
     in
     {
