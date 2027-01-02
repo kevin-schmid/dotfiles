@@ -29,7 +29,29 @@
 
   programs.fuzzel = {
     enable = true;
-    settings.main.font = "Cousine Nerd Font:size=14";
+    settings = {
+      main.font = "Cousine Nerd Font:size=14";
+      colors = {
+        background = "000000f0";
+        text = "ffffffff";
+        prompt = "ffffffff";
+        placeholder = "ffffff80";
+        input = "ffffffff";
+        match = "e1786eff";
+        selection = "e1786e40";
+        "selection-text" = "ffffffff";
+        "selection-match" = "e1786eff";
+        counter = "ea9d34ff";
+        border = "e1786eff";
+      };
+      border = {
+        radius = 10;
+        width = 1;
+      };
+      "key-bindings" = {
+        cancel = "Escape Control+g Control+c Control+bracketleft Mod4+q";
+      };
+    };
   };
 
   programs.firefox = {

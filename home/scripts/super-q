@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+set -uo pipefail
+
+pid_file="${XDG_RUNTIME_DIR:-/tmp}/super-q-${UID}.pid"
+output_file="${XDG_RUNTIME_DIR:-/tmp}/super-q-${UID}.out"
+pid=""
+
+pid_running() {
+  [[ -r "$pid_file" ]] || return 1
+  read -r pid < "$pid_file" || return 1
+  [[ "$pid" =~ ^[0-9]+$ ]] && kill -0 "$pid" 2>/dev/null
+}
+
+cancel() {
+  if pid_running; then
+    kill "$pid" 2>/dev/null || true
+  fi
+  rm -f "$pid_file" "$output_file"
+}
+
+if pid_running; then
+  cancel
+  exit 0
+fi
+rm -f "$pid_file" "$output_file"
+
+if ! tree=$(swaymsg -t get_tree); then
+  exit 1
+fi
+if ! focused_app=$(printf '%s\n' "$tree" | yq -r '.. | objects | select(.focused == true) | select(.app_id != null or .window != null or .pid != null) | .app_id // .window // .pid'); then
+  exit 1
+fi
+if [[ -n "$focused_app" ]]; then
+  exec swaymsg kill
+fi
+
+cleanup() {
+  rm -f "$pid_file" "$output_file"
+}
+trap cleanup EXIT
+
+fuzzel --dmenu --prompt='Shutdown PC? ' --select='Shut down' >"$output_file" <<< $'Shut down\nCancel' &
+pid=$!
+printf '%s\n' "$pid" > "$pid_file" || exit 1
+wait "$pid" || true
+choice=$(cat "$output_file" 2>/dev/null || true)
+if [[ "$choice" == "Shut down" ]]; then
+  cleanup
+  exec systemctl poweroff
+fi
